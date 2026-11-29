@@ -1,0 +1,5 @@
+# The toolchain for builds, tests and clippy, here and in CI; devenv reads this file too.
+# Formatting uses nightly rustfmt (see rustfmt.toml), pinned in devenv.nix and .github/workflows/ci.yaml.
+[toolchain]
+channel = "1.100.1"
+components = ["clippy"]

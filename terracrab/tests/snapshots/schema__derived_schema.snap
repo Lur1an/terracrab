@@ -1,0 +1,249 @@
+---
+source: terracrab/tests/schema.rs
+expression: "Thing::schema()"
+---
+version: 1
+block:
+  version: 0
+  attributes:
+    - name: id
+      type: string
+      nested_type: ~
+      description: Assigned on create.
+      required: false
+      optional: false
+      computed: true
+      sensitive: false
+      description_kind: PLAIN
+      deprecated: false
+      write_only: false
+      deprecation_message: ""
+    - name: name
+      type: string
+      nested_type: ~
+      description: ""
+      required: true
+      optional: false
+      computed: false
+      sensitive: false
+      description_kind: PLAIN
+      deprecated: false
+      write_only: false
+      deprecation_message: ""
+    - name: size
+      type: number
+      nested_type: ~
+      description: ""
+      required: false
+      optional: true
+      computed: true
+      sensitive: false
+      description_kind: PLAIN
+      deprecated: false
+      write_only: false
+      deprecation_message: ""
+    - name: tags
+      type:
+        - map
+        - string
+      nested_type: ~
+      description: ""
+      required: false
+      optional: true
+      computed: false
+      sensitive: false
+      description_kind: PLAIN
+      deprecated: false
+      write_only: false
+      deprecation_message: ""
+    - name: zones
+      type:
+        - set
+        - string
+      nested_type: ~
+      description: ""
+      required: false
+      optional: true
+      computed: false
+      sensitive: false
+      description_kind: PLAIN
+      deprecated: false
+      write_only: false
+      deprecation_message: ""
+    - name: secret
+      type: string
+      nested_type: ~
+      description: ""
+      required: false
+      optional: true
+      computed: false
+      sensitive: true
+      description_kind: PLAIN
+      deprecated: false
+      write_only: false
+      deprecation_message: ""
+    - name: labels
+      type:
+        - list
+        - string
+      nested_type: ~
+      description: ""
+      required: false
+      optional: true
+      computed: false
+      sensitive: false
+      description_kind: PLAIN
+      deprecated: true
+      write_only: false
+      deprecation_message: "use `tags`"
+    - name: extra
+      type: dynamic
+      nested_type: ~
+      description: ""
+      required: false
+      optional: true
+      computed: false
+      sensitive: false
+      description_kind: PLAIN
+      deprecated: false
+      write_only: false
+      deprecation_message: ""
+    - name: pair
+      type:
+        - tuple
+        - - bool
+          - string
+      nested_type: ~
+      description: ""
+      required: false
+      optional: true
+      computed: false
+      sensitive: false
+      description_kind: PLAIN
+      deprecated: false
+      write_only: false
+      deprecation_message: ""
+    - name: owner
+      type: ~
+      nested_type:
+        attributes:
+          - name: name
+            type: string
+            nested_type: ~
+            description: ""
+            required: false
+            optional: true
+            computed: false
+            sensitive: false
+            description_kind: PLAIN
+            deprecated: false
+            write_only: false
+            deprecation_message: ""
+        nesting: SINGLE
+        min_items: 0
+        max_items: 0
+      description: ""
+      required: false
+      optional: true
+      computed: false
+      sensitive: false
+      description_kind: PLAIN
+      deprecated: false
+      write_only: false
+      deprecation_message: ""
+    - name: endpoints
+      type: ~
+      nested_type:
+        attributes:
+          - name: host
+            type: string
+            nested_type: ~
+            description: ""
+            required: true
+            optional: false
+            computed: false
+            sensitive: false
+            description_kind: PLAIN
+            deprecated: false
+            write_only: false
+            deprecation_message: ""
+          - name: port
+            type: number
+            nested_type: ~
+            description: ""
+            required: false
+            optional: true
+            computed: false
+            sensitive: false
+            description_kind: PLAIN
+            deprecated: false
+            write_only: false
+            deprecation_message: ""
+        nesting: LIST
+        min_items: 0
+        max_items: 0
+      description: ""
+      required: false
+      optional: true
+      computed: false
+      sensitive: false
+      description_kind: PLAIN
+      deprecated: false
+      write_only: false
+      deprecation_message: ""
+  block_types:
+    - type_name: rule
+      block:
+        version: 0
+        attributes:
+          - name: port
+            type: number
+            nested_type: ~
+            description: ""
+            required: true
+            optional: false
+            computed: false
+            sensitive: false
+            description_kind: PLAIN
+            deprecated: false
+            write_only: false
+            deprecation_message: ""
+        block_types: []
+        description: ""
+        description_kind: PLAIN
+        deprecated: false
+        deprecation_message: ""
+        computed: false
+      nesting: LIST
+      min_items: 0
+      max_items: 3
+    - type_name: limits
+      block:
+        version: 0
+        attributes:
+          - name: cpu
+            type: number
+            nested_type: ~
+            description: CPU cores.
+            required: false
+            optional: true
+            computed: false
+            sensitive: false
+            description_kind: PLAIN
+            deprecated: false
+            write_only: false
+            deprecation_message: ""
+        block_types: []
+        description: ""
+        description_kind: PLAIN
+        deprecated: false
+        deprecation_message: ""
+        computed: false
+      nesting: SINGLE
+      min_items: 0
+      max_items: 0
+  description: A thing.
+  description_kind: PLAIN
+  deprecated: false
+  deprecation_message: ""
+  computed: false

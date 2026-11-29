@@ -1,0 +1,27 @@
+# Publishes terracrab-derive and terracrab to crates.io when a GitHub release is published. Tag a commit that passed
+# CI, after bumping `workspace.package.version` and the `terracrab-derive` requirement in Cargo.toml.
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: workspace
+          save-if: false
+      # Publishes terracrab-derive first and waits for it to be available before publishing terracrab.
+      - run: cargo publish --locked -p terracrab-derive -p terracrab
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}

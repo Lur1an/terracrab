@@ -1,0 +1,27 @@
+[workspace]
+members = ["terracrab", "terracrab-derive", "examples/apphost"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+authors = ["lur1an"]
+keywords = ["terraform", "provider", "iac"]
+categories = ["development-tools"]
+license = "MIT"
+repository = "https://github.com/Lur1an/terracrab"
+
+[workspace.dependencies]
+# The derive generates code against terracrab's internals, so both are released together with the same version.
+# Bump this with `workspace.package.version`.
+terracrab-derive = { path = "terracrab-derive", version = "=0.1.0" }
+base64 = "0.22"
+eyre = "0.6.12"
+insta = { version = "1", features = ["yaml"] }
+serde = { version = "1.0.210", features = ["derive"] }
+serde_json = "1.0.132"
+tokio = { version = "1.40.0", features = ["full"] }
+tokio-stream = "0.1.17"
+tokio-util = "0.7.18"
+tracing = "0.1.41"
+tracing-subscriber = { version = "0.3.19", features = ["env-filter"] }

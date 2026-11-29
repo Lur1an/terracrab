@@ -1,0 +1,65 @@
+# Formatting, clippy, the Rust tests and the Terraform end-to-end tests, for every push to master and every PR.
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch or PR supersedes the running checks.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # rustfmt.toml uses nightly options. Keep the date in sync with devenv.nix.
+      - run: rustup toolchain install nightly-2026-11-30 --profile minimal --component rustfmt
+      - run: cargo +nightly-2026-11-30 fmt --all --check
+
+  rust:
+    name: Clippy and tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # The version and components from rust-toolchain.toml.
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+        with:
+          # The release workflow restores this cache.
+          shared-key: workspace
+      - run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+      - run: cargo test --workspace --locked
+
+  e2e:
+    name: End-to-end tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      # Keep in step with the Terraform version in devenv.
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: 1.17.2
+          # The tests read Terraform's output and exit codes directly.
+          terraform_wrapper: false
+      # setup-uv has no major version tags like `v10`, only full versions.
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv run --locked pytest
+        working-directory: tests

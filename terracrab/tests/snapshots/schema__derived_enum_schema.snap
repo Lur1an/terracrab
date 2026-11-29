@@ -1,0 +1,134 @@
+---
+source: terracrab/tests/schema.rs
+expression: "Release::schema()"
+---
+version: 0
+block:
+  version: 0
+  attributes:
+    - name: mode
+      type: string
+      nested_type: ~
+      description: ""
+      required: false
+      optional: true
+      computed: false
+      sensitive: false
+      description_kind: PLAIN
+      deprecated: false
+      write_only: false
+      deprecation_message: ""
+    - name: level
+      type: number
+      nested_type: ~
+      description: ""
+      required: false
+      optional: true
+      computed: false
+      sensitive: false
+      description_kind: PLAIN
+      deprecated: false
+      write_only: false
+      deprecation_message: ""
+    - name: source
+      type: ~
+      nested_type:
+        attributes:
+          - name: image
+            type: ~
+            nested_type:
+              attributes:
+                - name: name
+                  type: string
+                  nested_type: ~
+                  description: ""
+                  required: true
+                  optional: false
+                  computed: false
+                  sensitive: false
+                  description_kind: PLAIN
+                  deprecated: false
+                  write_only: false
+                  deprecation_message: ""
+              nesting: SINGLE
+              min_items: 0
+              max_items: 0
+            description: A prebuilt image.
+            required: false
+            optional: true
+            computed: false
+            sensitive: false
+            description_kind: PLAIN
+            deprecated: false
+            write_only: false
+            deprecation_message: ""
+          - name: build
+            type: ~
+            nested_type:
+              attributes:
+                - name: context
+                  type: string
+                  nested_type: ~
+                  description: ""
+                  required: true
+                  optional: false
+                  computed: false
+                  sensitive: false
+                  description_kind: PLAIN
+                  deprecated: false
+                  write_only: false
+                  deprecation_message: ""
+                - name: dockerfile
+                  type: string
+                  nested_type: ~
+                  description: ""
+                  required: false
+                  optional: true
+                  computed: false
+                  sensitive: false
+                  description_kind: PLAIN
+                  deprecated: false
+                  write_only: false
+                  deprecation_message: ""
+              nesting: SINGLE
+              min_items: 0
+              max_items: 0
+            description: Built from a directory.
+            required: false
+            optional: true
+            computed: false
+            sensitive: false
+            description_kind: PLAIN
+            deprecated: false
+            write_only: false
+            deprecation_message: ""
+          - name: url
+            type: string
+            nested_type: ~
+            description: ""
+            required: false
+            optional: true
+            computed: false
+            sensitive: false
+            description_kind: PLAIN
+            deprecated: false
+            write_only: false
+            deprecation_message: ""
+        nesting: SINGLE
+        min_items: 0
+        max_items: 0
+      description: ""
+      required: true
+      optional: false
+      computed: false
+      sensitive: false
+      description_kind: PLAIN
+      deprecated: false
+      write_only: false
+      deprecation_message: ""
+  block_types: []
+  description: ""
+  description_kind: PLAIN
+  deprecated: false
+  deprecation_message: ""
+  computed: false

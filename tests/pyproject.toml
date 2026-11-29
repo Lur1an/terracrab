@@ -1,0 +1,12 @@
+[project]
+name = "terracrab-e2e"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8.4,<10", "simplejson>=3.20,<4"]
+
+[tool.pytest.ini_options]
+testpaths = ["."]
+tmp_path_retention_policy = "failed"
